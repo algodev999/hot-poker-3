@@ -1,8 +1,11 @@
 """Self-contained inference for pocker_d8 (dragon8).
 
-d8 = a recency-weighted XGBoost vote on the UNION of v2 + phasberg features (543), a
-feature space no sibling occupies. Loads model.pkl + meta.json and turns a list of chunks
-into one risk_score each. Feature extraction (d8_features.union_features) MUST match training.
+d8 = a PCA+MLP soft-vote ensemble (the fleet's only non-tree) on the UNION of v2 + phasberg
+features (543). Loads model.pkl + meta.json and turns a list of chunks into one risk_score
+each. Feature extraction (d8_features.union_features) MUST match training. When meta has
+input_transform == "per_batch_rank", every feature is rank-transformed within the incoming
+batch before the model — the live-saturation fix (2026-07-05): live batches sit far outside
+the benchmark feature distribution, and raw features drove the MLP to p~1e-7 on every chunk.
 """
 from __future__ import annotations
 
@@ -12,6 +15,7 @@ import pickle
 from typing import Any, Dict, List
 
 import numpy as np
+from scipy.stats import rankdata
 
 from d8_features import union_features
 
@@ -41,6 +45,11 @@ def _remap_to_threshold(p: np.ndarray, t: float) -> np.ndarray:
     return np.clip(out, 0.0, 1.0)
 
 
+def _batch_rank(M: np.ndarray) -> np.ndarray:
+    """Rank each feature within the batch -> [0,1]; must mirror train_d8_mlp.batch_rank."""
+    return np.apply_along_axis(lambda c: rankdata(c, method="average") / len(c), 0, M)
+
+
 class Poker44Model:
     def __init__(self, art_dir: str = _ART):
         with open(os.path.join(art_dir, "model.pkl"), "rb") as fh:
@@ -58,6 +67,8 @@ class Poker44Model:
         if not chunks:
             return []
         X = np.vstack([self._vectorize(c) for c in chunks])
+        if self.meta.get("input_transform") == "per_batch_rank":
+            X = _batch_rank(X)
         p = self.model.predict_proba(X)[:, 1]
         scores = _remap_to_threshold(p, self.threshold)
         scores = _apply_batch_safety_budget(scores, _MAX_POS_FRAC)
