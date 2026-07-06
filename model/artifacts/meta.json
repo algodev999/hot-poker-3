@@ -547,19 +547,19 @@
     "v2_zero_hero_action_rate"
   ],
   "input_transform": "per_batch_rank",
-  "deploy_threshold": 0.7224161169218585,
+  "deploy_threshold": 0.6879697150851064,
   "target_fpr": 0.04,
   "model": "d8 PCA+MLP: VotingClassifier(soft) of 3 [batch-rank->Quantile->PCA(50)->MLP(64)] on v2+phasberg union [walk-forward]",
-  "cv_ap": 0.8603898583731553,
-  "cv_auc": 0.8306760204081634,
-  "cv_reward": 0.7836852509227237,
-  "cv_fpr": 0.03571428571428571,
-  "cv_recall": 0.5535714285714286,
+  "cv_ap": 0.8755025537790397,
+  "cv_auc": 0.8468328507873738,
+  "cv_reward": 0.7931815371830193,
+  "cv_fpr": 0.04201680672268908,
+  "cv_recall": 0.5462184873949579,
   "validation": "walk-forward (train past -> test next unseen date)",
   "reward_formula": "0.75*AP + 0.25*recall@fpr<=0.05 (official 2026-06-26)",
-  "n_train": 582,
+  "n_train": 724,
   "n_features": 543,
-  "n_dates": 41,
+  "n_dates": 42,
   "benchmark_releases": [
     "2026-05-26",
     "2026-05-27",
@@ -601,6 +601,7 @@
     "2026-07-02",
     "2026-07-03",
     "2026-07-04",
-    "2026-07-05"
+    "2026-07-05",
+    "2026-07-06"
   ]
 }

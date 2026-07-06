@@ -1,17 +1,52 @@
-# Minimal PUBLIC surface: only the model + serving files the validator manifest
-# hashes (implementation_files) + README/LICENSE/deps. Training pipeline, data,
-# autopilot and framework stay LOCAL, never pushed. Default-deny whitelist.
+# Local secrets / miner config (never commit)
+.env
+.env.*
+!.env.example
 
-/*
-!/.gitignore
-!/LICENSE
-!/README.md
-!/model
-!/requirements.txt
-/model/*
-!/model/artifacts
-!/model/features_v2.py
-!/model/infer.py
-/model/artifacts/*
-!/model/artifacts/meta.json
-!/model/artifacts/model.pkl
+# Virtual environments
+miner_env
+miner_env/
+.venv/
+.venv312/
+venv/
+env/
+ENV/
+
+# Trained model artifacts (serve locally; manifest hashes implementation_files)
+model/artifacts/
+
+# Model runtime / training caches (see model/.gitignore)
+model/data_cache/
+model/artifacts_backups/
+model/*.log
+model/autopilot_history.jsonl
+model/__pycache__/
+model/**/*.pyc
+
+# Benchmark dumps and train logs
+hands_generator/evaluation_datas/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Weights & Biases / misc local outputs
+wandb/
+catboost_info/
+*.npz
+_san_cache_meta.json

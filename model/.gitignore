@@ -1,0 +1,16 @@
+# Runtime / diagnostic outputs from training and autopilot (do not push)
+data_cache/
+artifacts_backups/
+artifacts_v1_backup/
+_san_cache.npz
+_san_cache_meta.json
+_san_cache_v3.npz
+*.log
+bakeoff_v2_results.txt
+bakeoff_v3_results.txt
+live_diag.json
+live_payload_sample.json
+__pycache__/
+*.pyc
+autopilot_history.jsonl
+catboost_info/
