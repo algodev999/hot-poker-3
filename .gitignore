@@ -16,7 +16,7 @@ ENV/
 model/artifacts/
 
 # Model runtime / training caches (see model/.gitignore)
-model/data_cache/
+model/data_cache
 model/artifacts_backups/
 model/*.log
 model/autopilot_history.jsonl
@@ -50,3 +50,22 @@ wandb/
 catboost_info/
 *.npz
 _san_cache_meta.json
+
+# === Model files: never commit trained weights/artifacts (absolute) ===
+*.pkl
+*.joblib
+*.joblib.bak
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.hdf5
+*.onnx
+*.pb
+*.safetensors
+*.bin
+*.model
+*.prefinal_bak
+model/artifacts/
+model/artifacts_backups/
+models/
